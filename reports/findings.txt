@@ -1,0 +1,6 @@
+Contingency [anom x quake]:
+[[  9  36]
+ [112 423]]
+Fisher exact: odds=0.94, p=1.0000
+Permutation test mean-z diff=-0.149, p=0.1384
+Interpretation: expect NO real link (null result). Reporting it honestly + multiple-testing caveats is the point.
