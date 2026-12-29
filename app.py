@@ -15,7 +15,7 @@ st.pydeck_chart(pdk.Deck(layers=[
 tot = con.execute("SELECT station, sum(quakes_500km) AS n, max(max_mag_500km) AS mx FROM mart_signal GROUP BY station").df()
 def grp(n):
     return "1 - High seismic activity" if n >= 100 else "2 - Moderate" if n >= 20 else "3 - Low" if n >= 1 else "4 - None nearby"
-tot["group"] = tot["n"].apply(grp)
+tot["group"] = tot["n"].apply(grp)o
 tot = tot.sort_values(["group", "n"], ascending=[True, False])
 label = {r.station: f"{r.group[4:]} | {r.station} ({int(r.n)} quakes)" for r in tot.itertuples()}
 s = st.selectbox("Station (grouped by seismic activity within 500 km, last 60 days)", list(tot["station"]),
